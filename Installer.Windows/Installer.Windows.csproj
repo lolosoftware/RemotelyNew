@@ -8,7 +8,7 @@
     <Compile Include="../Shared/Helpers/InstallationPolicy.cs" Link="InstallationPolicy.cs" />
     <Compile Include="../Shared/Helpers/UpdateSignatureVerifier.cs" Link="UpdateSignatureVerifier.cs" />
     <EmbeddedResource Include="$(UpdatePublicKeyPath)" LogicalName="UpdatePublicKey.pem" Condition="Exists('$(UpdatePublicKeyPath)')" />
-    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.14" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.16" />
   </ItemGroup>
   <Target Name="RequirePinnedKey" BeforeTargets="BeforeBuild" Condition="!Exists('$(UpdatePublicKeyPath)')">
     <Error Text="Provide -p:UpdatePublicKeyPath=absolute/path/to/public-key.pem. The installer must pin your release signing key." />

@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.19
 # Build from a complete Utilities/Build-Release.ps1 output, not the source checkout.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16
 LABEL org.opencontainers.image.source="https://github.com/lolosoftware/RemotelyNew"
-RUN apt-get update && apt-get install --yes --no-install-recommends curl libfontconfig1 && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get upgrade --yes && apt-get install --yes --no-install-recommends curl libfontconfig1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 # Keep unchanged, signed agents reusable when only the server is patched.
 # Numeric app UID/GID permits this linked layer to be independent of /etc/passwd.

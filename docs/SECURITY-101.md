@@ -1,0 +1,7 @@
+# Mise à jour de sécurité 1.0.0-rc.3
+
+Cette version met à jour .NET et ASP.NET Core vers 10.0.16, notamment pour les avis [CVE-2026-133289](https://github.com/advisories/GHSA-fq9x-gv3c-8fxr) et [CVE-2026-136581](https://github.com/advisories/GHSA-47j5-f64q-w7xc). Le verrou pnpm impose `ws` 7.5.14 dans la branche 7 utilisée par SignalR pour corriger [CVE-2026-140009](https://github.com/advisories/GHSA-37g9-w4hg-h9qr). La construction Docker installe aussi les mises à jour Ubuntu disponibles avant d’ajouter les dépendances système nécessaires à Remotely.
+
+Les agents et installateurs sont recompilés avec le runtime corrigé. Les manifestes de séquence 101 utilisent la clé RSA de production déjà provisionnée, dont le fichier PEM public a pour SHA-256 `5271E1D5C37C0E552E270E4A376FE47012F59FEBC39DCDDB74B424B1F5E749CC`. Ils expirent le 21 mars 2027 à 22:39 UTC. Le serveur et les agents en service continuent de fonctionner après cette date. Installer ou mettre à jour nécessite alors des manifestes renouvelés.
+
+Les 75 tests .NET et 10 tests JavaScript de fabrication ont réussi. L’audit pnpm a remonté zéro avis. L’image est destinée à une mise à jour programmée. Conserver le montage `datas`, le Compose et le contrôle de santé existants. Vérifier les procédures du [guide NPM](PRODUCTION-NPM.md) si un gel des téléchargements est nécessaire pour limiter le déploiement des agents à un pilote.
